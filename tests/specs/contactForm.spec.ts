@@ -28,7 +28,7 @@ test.describe('Contact Form validation', () => {
     }
     await contactPage.email.fill('not-an-email')
     await contactPage.submit.click()
-    // potential bug: the browser's own email validation blocks submit before the site check runs,
+    // bug: the browser's own email validation blocks submit before the site check runs,
     // so the site "Invalid e-mail address" error never renders - that why the test asserts the browser's validation state instead
     await expect(page.locator('input[name="email_address"]:invalid')).toBeVisible()
     await expect(contactPage.email).toHaveJSProperty(
