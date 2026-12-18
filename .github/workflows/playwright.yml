@@ -21,9 +21,10 @@ jobs:
       - run: pnpm check
       - run: pnpm exec playwright install --with-deps
       - run: pnpm test
+        id: tests
       - uses: actions/upload-artifact@v7
-        if: ${{ !cancelled() }}
+        if: failure() && steps.tests.outcome == 'failure'
         with:
-          name: playwright-report
+          name: playwright-report-pr${{ github.event.pull_request.number }}-run${{ github.run_number }}-${{ github.run_attempt }}
           path: playwright-report/
           retention-days: 14

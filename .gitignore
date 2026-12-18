@@ -4,4 +4,6 @@ playwright-report/
 blob-report/
 playwright/.cache/
 playwright/.auth/
+test-results
+reports
 .env
