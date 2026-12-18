@@ -1,7 +1,7 @@
-import js from '@eslint/js';
-import { defineConfig, globalIgnores } from 'eslint/config';
-import playwright from 'eslint-plugin-playwright';
-import tseslint from 'typescript-eslint';
+import js from '@eslint/js'
+import { defineConfig, globalIgnores } from 'eslint/config'
+import playwright from 'eslint-plugin-playwright'
+import tseslint from 'typescript-eslint'
 
 export default defineConfig(
   globalIgnores(['playwright-report/', 'test-results/', 'blob-report/', 'playwright/']),
@@ -17,4 +17,4 @@ export default defineConfig(
     files: ['tests/**/*.ts'],
     extends: [playwright.configs['flat/recommended']],
   },
-);
+)
